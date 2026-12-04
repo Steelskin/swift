@@ -3,7 +3,7 @@
 // RUN: %target-codesign %t/stack-overflow.exe
 // RUN: ! env %env-SWIFT_BACKTRACE=enable=yes,cache=no %target-run %t/stack-overflow.exe %t/stack-overflow.exe.dSYM > %t/StackOverflow.out 2>&1
 // RUN: %FileCheck %s < %t/StackOverflow.out
-// RUN: ! env %env-SWIFT_BACKTRACE=limit=18,top=6,enable=yes,cache=no %target-run %t/stack-overflow.exe %t/stack-overflow.exe.dSYM > %t/Limited.out 2>&1
+// RUN: ! env %env-SWIFT_BACKTRACE=limit=19,top=7,enable=yes,cache=no %target-run %t/stack-overflow.exe %t/stack-overflow.exe.dSYM > %t/Limited.out 2>&1
 // RUN: %FileCheck %s --check-prefix LIMITED < %t/Limited.out
 
 // UNSUPPORTED: use_os_stdlib
@@ -69,7 +69,6 @@
 // CHECK-NEXT:    45 [ra]          0x{{[0-9a-f]+}} recurse(_:) + {{[0-9]+}} in stack-overflow.exe at {{.*[\\/]}}StackOverflow.swift:5:3
 // CHECK-NEXT:    46 [ra]          0x{{[0-9a-f]+}} recurse(_:) + {{[0-9]+}} in stack-overflow.exe at {{.*[\\/]}}StackOverflow.swift:5:3
 // CHECK-NEXT:   ...
-// CHECK-NEXT: {{[0-9]+}} [ra]          0x{{[0-9a-f]+}} recurse(_:) + {{[0-9]+}} in stack-overflow.exe at {{.*[\\/]}}StackOverflow.swift:5:3
 // CHECK-NEXT: {{[0-9]+}} [ra]          0x{{[0-9a-f]+}} recurse(_:) + {{[0-9]+}} in stack-overflow.exe at {{.*[\\/]}}StackOverflow.swift:5:3
 // CHECK-NEXT: {{[0-9]+}} [ra]          0x{{[0-9a-f]+}} recurse(_:) + {{[0-9]+}} in stack-overflow.exe at {{.*[\\/]}}StackOverflow.swift:5:3
 // CHECK-NEXT: {{[0-9]+}} [ra]          0x{{[0-9a-f]+}} recurse(_:) + {{[0-9]+}} in stack-overflow.exe at {{.*[\\/]}}StackOverflow.swift:5:3

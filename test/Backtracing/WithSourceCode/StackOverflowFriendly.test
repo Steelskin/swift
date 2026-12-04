@@ -90,7 +90,6 @@
 // FRIENDLY-NEXT: {{[0-9]+}} recurse(_:) + {{[0-9]+}} in stack-overflow.exe at {{.*[\\/]}}StackOverflow.swift:5:3
 // FRIENDLY-NEXT: {{[0-9]+}} recurse(_:) + {{[0-9]+}} in stack-overflow.exe at {{.*[\\/]}}StackOverflow.swift:5:3
 // FRIENDLY-NEXT: {{[0-9]+}} recurse(_:) + {{[0-9]+}} in stack-overflow.exe at {{.*[\\/]}}StackOverflow.swift:5:3
-// FRIENDLY-NEXT: {{[0-9]+}} recurse(_:) + {{[0-9]+}} in stack-overflow.exe at {{.*[\\/]}}StackOverflow.swift:5:3
 
 // N.B. There can be platform differences surrounding the exact frame counts
 

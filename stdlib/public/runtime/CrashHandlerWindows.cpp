@@ -136,22 +136,30 @@ LONG callWithAltStack(EXCEPTION_POINTERS *arg,
   );
 
   return result;
-#elif defined(__arm64__)
-  register LONG result __asm__("x0");
-  register LONG (*fn_reg)(EXCEPTION_POINTERS *) __asm__("x1");
+#elif defined(__aarch64__)
+  // The stack pointer cannot be stored or loaded directly, so keep the old
+  // one in x19, which is callee-saved and therefore survives the call.
+  register uintptr_t x0 __asm__("x0") = (uintptr_t)arg;
+  register uintptr_t x1 __asm__("x1") = (uintptr_t)fn;
+  register uintptr_t x2 __asm__("x2") = (uintptr_t)altStackTop;
 
   asm volatile (
-    "    str sp, [%3, -16]!; \
-         mov sp, %3;         \
-         bl  %2;             \
-         ldr sp, [sp];       \
+    "    mov  x19, sp; \
+         mov  sp, x2;  \
+         blr  x1;      \
+         mov  sp, x19; \
     "
-    : "=r" (result)
-    : "0" (arg), "r" (fn_reg), "r" (altStackTop)
-    : "memory"
+    : "+r" (x0), "+r" (x1), "+r" (x2)
+    :
+    : "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12", "x13",
+      "x14", "x15", "x16", "x17", "x19", "x30",
+      "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10",
+      "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20",
+      "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30",
+      "v31", "cc", "memory"
   );
 
-  return result;
+  return (LONG)x0;
 #else
 #warning You should fill this out with code for your architecture
   // Don't actually switch stack

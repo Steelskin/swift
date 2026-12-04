@@ -22,11 +22,11 @@ internal import WinSDK
 
 extension WIN32_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY {
   var Flag: UInt32 { UnwindData & 0x3 }
-  var FunctionLength: UInt32 { (UnwindData >> 2) & 0x3ff }
+  var FunctionLength: UInt32 { (UnwindData >> 2) & 0x7ff }
 }
 
 extension WIN32_IMAGE_ARM64_RUNTIME_FUNCTION_ENTRY_XDATA {
-  var FunctionLength: UInt32 { PackedFields & 0x3ffff }
+  var FunctionLength: UInt32 { HeaderData & 0x3ffff }
 }
 
 // We use this protocol to work around the problem of not being able to
